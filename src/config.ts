@@ -79,8 +79,8 @@ export const licenseConfig: LicenseConfig = {
 // → 打开 https://giscus.app/zh-CN 选好仓库和分类，把生成的 4 个值填到下面。
 export const giscusConfig: GiscusConfig = {
 	enable: true,
-	repo: "", // 例如 "yourname/blog-comments"
-	repoId: "", // 例如 "R_kgDOxxxxxxx"
+	repo: "sanduanhuang/mengjun-blog", // 例如 "yourname/blog-comments"
+	repoId: "R_kgDOWDDkrw", // 例如 "R_kgDOxxxxxxx"
 	category: "Announcements",
 	categoryId: "", // 例如 "DIC_kwDOxxxxxxx"
 	mapping: "pathname",
