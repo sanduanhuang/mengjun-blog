@@ -82,7 +82,7 @@ export const giscusConfig: GiscusConfig = {
 	repo: "sanduanhuang/mengjun-blog", // 例如 "yourname/blog-comments"
 	repoId: "R_kgDOWDDkrw", // 例如 "R_kgDOxxxxxxx"
 	category: "Announcements",
-	categoryId: "", // 例如 "DIC_kwDOxxxxxxx"
+	categoryId: "DIC_kwDOWDDkr84DMaVl", // 例如 "DIC_kwDOxxxxxxx"
 	mapping: "pathname",
 	strict: false,
 	reactionsEnabled: true,
