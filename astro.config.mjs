@@ -27,7 +27,7 @@ import { pluginCustomCopyButton } from "./src/plugins/expressive-code/custom-cop
 // https://astro.build/config
 export default defineConfig({
 	// 部署后改成你的实际域名，例如 https://xxx.pages.dev 或自定义域名
-	site: "https://mengjun.pages.dev/",
+	site: "https://mengjun-blog.pages.dev/",
 	base: "/",
 	trailingSlash: "always",
 	integrations: [
