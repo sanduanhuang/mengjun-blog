@@ -1,0 +1,84 @@
+---
+import { giscusConfig } from "../../config";
+
+const {
+	enable,
+	repo,
+	repoId,
+	category = "Announcements",
+	categoryId,
+	mapping = "pathname",
+	strict = false,
+	reactionsEnabled = true,
+	inputPosition = "top",
+	lang = "zh-CN",
+	lazy = true,
+} = giscusConfig;
+
+const ready = enable && repo !== "" && repoId !== "" && categoryId !== "";
+---
+
+{
+	ready && (
+		<div class="card-base px-4 md:px-6 py-6 mb-4 onload-animation">
+			<div
+				class="giscus-container"
+				data-repo={repo}
+				data-repo-id={repoId}
+				data-category={category}
+				data-category-id={categoryId}
+				data-mapping={mapping}
+				data-strict={strict ? "1" : "0"}
+				data-reactions-enabled={reactionsEnabled ? "1" : "0"}
+				data-input-position={inputPosition}
+				data-lang={lang}
+				data-lazy={lazy ? "1" : "0"}
+			/>
+		</div>
+	)
+}
+
+<script is:inline>
+	(() => {
+		const mount = () => {
+			document.querySelectorAll(".giscus-container").forEach((box) => {
+				if (box.dataset.loaded === "1") return;
+				box.dataset.loaded = "1";
+
+				const script = document.createElement("script");
+				script.src = "https://giscus.app/client.js";
+				script.async = true;
+				script.crossOrigin = "anonymous";
+
+				const isDark = document.documentElement.classList.contains("dark");
+
+				const attrs = {
+					"data-repo": box.dataset.repo,
+					"data-repo-id": box.dataset.repoId,
+					"data-category": box.dataset.category,
+					"data-category-id": box.dataset.categoryId,
+					"data-mapping": box.dataset.mapping,
+					"data-strict": box.dataset.strict,
+					"data-reactions-enabled": box.dataset.reactionsEnabled,
+					"data-emit-metadata": "0",
+					"data-input-position": box.dataset.inputPosition,
+					"data-theme": isDark ? "dark" : "light",
+					"data-lang": box.dataset.lang,
+					"data-loading": box.dataset.lazy === "1" ? "lazy" : "eager",
+				};
+
+				Object.keys(attrs).forEach((key) => {
+					if (attrs[key] !== undefined && attrs[key] !== "") {
+						script.setAttribute(key, attrs[key]);
+					}
+				});
+
+				box.appendChild(script);
+			});
+		};
+
+		mount();
+		document.addEventListener("swup:page:view", mount);
+		setTimeout(mount, 400);
+	})();
+</script>
